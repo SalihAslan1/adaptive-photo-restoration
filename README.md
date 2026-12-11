@@ -198,8 +198,8 @@ aynı benchmark `--mask-source pred` ile tekrar koşulur.
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-# PyTorch: CUDA sürümüne uygun komutu https://pytorch.org adresinden alın, örnek:
-pip install torch torchvision --index-url https://download.pytorch.org/whl/cu124
+# PyTorch (RTX 4070 Ti SUPER üzerinde doğrulandı: torch 2.11 + CUDA 12.8). Başka kartta: https://pytorch.org
+pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 ```
 

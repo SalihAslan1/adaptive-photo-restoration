@@ -40,10 +40,14 @@ data/processed/
 └── test/
     └── ...
 ```
-Ayrıca her küme için `index.csv`: `sample_id, source_id, variant, severity, types, area_ratio`.
+Ayrıca her küme için `index.csv`: `sample_id, source_id, variant, severity, types, area_ratio, aged`.
+
+**Üretilen kümeler (data_seed=1234):** val 2000 örnek (düşük 669 / orta 661 / yüksek 670), test 1000 örnek
+(334 / 333 / 333). Tür başına örnek sayısı dengeli (val: çizik 732, yırtık 832, leke 863, eksik 854);
+örneklerin ~%30'u eskitilmiş. `data/cache/train_npy/`: train kaynaklarının .npy kopyası (git'e girmez).
 
 ## Yapılacaklar
-- [ ] DIV2K indirme (ikimiz de ayrı ayrı indiriyoruz; `prepare_data.py` aynı tohumla aynı çıktıyı üretir)
-- [ ] `splits.json` oluşturup commit'leme
-- [ ] `python scripts/prepare_data.py` ile val/test kümelerini üretme
+- [x] DIV2K indirme (ikimiz de ayrı ayrı indiriyoruz; `prepare_data.py` aynı tohumla aynı çıktıyı üretir)
+- [x] `splits.json` oluşturup commit'leme
+- [x] `python scripts/prepare_data.py` ile val/test kümelerini üretme
 - [ ] Ekibe `index.csv` istatistiklerini paylaşma: şiddet ve tür dağılımı dengeli mi?

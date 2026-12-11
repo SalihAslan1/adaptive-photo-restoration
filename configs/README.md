@@ -17,6 +17,6 @@ cfg["seeds"]  # [0, 1, 2]
 - Deneme amaçlı ayarlar için `configs/debug.yaml` gibi ayrı bir dosya açın (ör. 2 epoch, 10 görüntü).
 
 ## Yapılacaklar
-- [ ] `src/utils/config.py` içinde `load_config()` fonksiyonu
-- [ ] `debug.yaml`: QUICK modu ve hızlı testler için küçültülmüş ayarlar
+- [x] `src/utils/config.py` içinde `load_config()` fonksiyonu
+- [x] `debug.yaml`: QUICK modu ve hızlı testler için küçültülmüş ayarlar
 - [ ] Eğitimden sonra epoch sayıları ve LR'ın son değerleriyle güncellenmesi
