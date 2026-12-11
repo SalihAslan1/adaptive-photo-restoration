@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Veri (DIV2K ve üretilmiş kümeler git'e girmez)
+data/raw/
+data/processed/
+
+# Model ağırlıkları (Drive'da tutulur)
+checkpoints/**/*.pt
+checkpoints/**/*.pth
+checkpoints/**/*.joblib
+
+# Büyük ara çıktılar
+results/raw/
+results/samples/
+demo/flagged/
+
+# Rapor/sunum geçici dosyaları
+~$*
+*.tmp
+
+# IDE / OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

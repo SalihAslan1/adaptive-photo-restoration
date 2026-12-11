@@ -1,0 +1,55 @@
+# Ortak ayarlar — değiştirmeden önce diğer kişiye haber verin.
+
+paths:
+  raw: data/raw
+  processed: data/processed
+  checkpoints: checkpoints
+  results: results
+
+data:
+  patch_size: 256
+  n_train_sources: 700        # DIV2K_train_HR 0001-0800 → ilk 700 train
+  n_val_sources: 100          # son 100 val
+  # test: DIV2K_valid_HR 0801-0900 (100 görüntü)
+  patches_per_source_train: 8   # eğitimde her epoch'ta rastgele üretilir
+  variants_per_source_val: 20   # val: 100 × 20 = 2000 örnek (seçici eğitimi için)
+  variants_per_source_test: 10  # test: 100 × 10 = 1000 örnek
+  data_seed: 1234               # val/test hasarları bu tohumla bir kez üretilir
+
+damage:
+  classes: {background: 0, scratch: 1, tear: 2, stain: 3, missing: 4}
+  severity_area_ratio:        # hasarlı piksel oranı aralıkları
+    low:    [0.01, 0.05]
+    medium: [0.05, 0.15]
+    high:   [0.15, 0.30]
+
+seeds: [0, 1, 2]
+
+segmentation:
+  epochs: 30
+  batch_size: 16
+  lr: 1.0e-3
+  loss: ce_dice
+
+inpainting:
+  classical_radius: 3          # cv2.inpaint inpaintRadius
+  pconv:
+    epochs: 40
+    batch_size: 12
+    lr: 2.0e-4
+    base_channels: 32
+    loss_weights: {valid: 1.0, hole: 6.0, perceptual: 0.05, style: 120.0, tv: 0.1}
+
+selector:
+  quality_metric: lpips_hole
+  epsilon: 0.05                # "yeterli" toleransı (en iyiye göre göreli)
+  methods: [telea, ns, pconv]
+  rf:
+    n_estimators: 300
+    class_weight: balanced
+    cv_folds: 5                # GroupKFold, grup = kaynak görüntü
+
+evaluation:
+  mask_sources: [gt, pred, pred_dilated]
+  dilate_px: 3
+  timing_warmup: 5

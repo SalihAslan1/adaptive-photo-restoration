@@ -1,0 +1,14 @@
+# PyTorch (torch, torchvision) ayrıca kurulur — README.md §7
+numpy
+scipy
+opencv-contrib-python
+scikit-image
+scikit-learn
+lpips
+pandas
+matplotlib
+tqdm
+pyyaml
+gradio
+pytest
+jupyter
