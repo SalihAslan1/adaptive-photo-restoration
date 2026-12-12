@@ -22,6 +22,9 @@ damage:
     low:    [0.01, 0.05]
     medium: [0.05, 0.15]
     high:   [0.15, 0.30]
+  n_types_probs: [0.5, 0.35, 0.15]  # bir örnekte 1 / 2 / 3 farklı hasar türü olma olasılığı
+  scratch_max_share: 0.05      # karışık örneklerde çiziklerin kaplayabileceği en fazla alan oranı
+  aging_prob: 0.3              # "eski fotoğraf" efekti olasılığı; GT'ye de uygulanır (hasar sayılmaz)
 
 seeds: [0, 1, 2]
 

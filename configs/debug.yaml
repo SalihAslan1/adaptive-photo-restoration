@@ -1,0 +1,19 @@
+# Hızlı deneme ayarları: default.yaml'ı okur, yalnızca aşağıdakileri ezer.
+# Kullanım: python scripts/<ad>.py --config configs/debug.yaml   (ya da --debug)
+base: default.yaml
+
+paths:
+  processed: data/processed_debug   # asıl val/test kümesinin üzerine yazmasın
+
+data:
+  n_debug_sources: 4                # her kümeden kaç kaynak görüntü
+  patches_per_source_train: 2
+  variants_per_source_val: 3
+  variants_per_source_test: 3
+
+segmentation:
+  epochs: 1
+
+inpainting:
+  pconv:
+    epochs: 1

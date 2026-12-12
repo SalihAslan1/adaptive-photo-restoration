@@ -11,6 +11,8 @@ venv/
 # Veri (DIV2K ve üretilmiş kümeler git'e girmez)
 data/raw/
 data/processed/
+data/processed_debug/
+data/cache/
 
 # Model ağırlıkları (Drive'da tutulur)
 checkpoints/**/*.pt
