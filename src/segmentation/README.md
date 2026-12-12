@@ -13,7 +13,9 @@ sınıflarının birleşimidir (`class_mask > 0`).
 | `losses.py` | `CrossEntropy + Dice` (sınıf ağırlıklı; hasarlı pikseller az olduğu için) |
 | `train.py` | Eğitim döngüsü: AMP, AdamW, cosine LR, val Dice'a göre en iyi checkpoint |
 | `metrics.py` | `dice`, `iou` (örnek başına) ve `ConfusionMatrix` (küme geneli, sınıf başına + binary). B de buradan içe aktarabilir. |
-| `predict.py` | `load_model(ckpt)`, `predict_mask(model, image)`; toplu tahmin `scripts/predict_masks.py` ile (yapılacak) |
+| `predict.py` | `load_model(ckpt)`, `predict_mask(model, image)`, `dilate_mask(mask, px)` (pred_dilated kaynağı) |
+| `evaluate.py` | `predict_split`: kümede toplu tahmin + maskeleri yazma + Dice/IoU; `summarize`: ortalama ± std |
+| `plots.py` | `learning_curves`: 3 tohumun öğrenme eğrisi → `report/figures/seg_learning_curves.png` |
 
 ## Matematik (rapora)
 - Kayıp: $L = L_{CE}^{w} + \lambda \left(1 - \frac{2\sum p\,g + \epsilon}{\sum p + \sum g + \epsilon}\right)$
@@ -34,15 +36,28 @@ sınıflarının birleşimidir (`class_mask > 0`).
 - Checkpoint: `checkpoints/segmentation/seed{N}/best.pt`
 - Log: epoch başına train loss, val loss, val Dice → `results/logs/seg_seed{N}.csv` (öğrenme eğrisi için)
 
+## Sonuçlar (test, 3 tohum, ortalama ± std) → `results/tables/segmentation.csv`
+| Grup | Binary Dice | Binary IoU | Çizik | Yırtık | Leke | Eksik |
+|---|---|---|---|---|---|---|
+| Tümü | 0.9941 ± 0.0020 | 0.9884 ± 0.0039 | 0.9833 | 0.9975 | 0.9943 | 0.9886 ± 0.0059 |
+| Düşük | 0.9755 ± 0.0186 | 0.9526 ± 0.0354 | 0.9859 | 0.9961 | 0.9888 | 0.9358 ± 0.0629 |
+| Orta | 0.9959 ± 0.0001 | 0.9918 ± 0.0003 | 0.9896 | 0.9976 | 0.9958 | 0.9954 |
+| Yüksek | 0.9961 ± 0.0003 | 0.9923 ± 0.0006 | 0.9750 | 0.9977 | 0.9944 | 0.9935 |
+
+**Başarısızlık örnekleri** (`results/seg_per_sample_test.csv`, tohum başına 4–5 örnekte Dice < 0.9):
+neredeyse siyah görüntüde karanlık alanların "eksik bölge" sanılması (0828_v00, yanlış alarm %86),
+koyu zemin üzerinde soluk leke (0900_v00), eskitilmiş beyaz zeminde 1 px çizik (0844_v08),
+görüntü kenarındaki parlak şeridin leke sanılması (0884_v07). Düşük şiddetteki büyük std bu birkaç örnekten gelir.
+
 ## Çıktılar (B ve seçici buna bağlı)
 `data/processed/{val,test}/{sample_id}/pred_mask_seed{N}.png` ve `pred_class_seed{N}.png`
 
 ## Yapılacaklar
 - [x] U-Net + kayıp
 - [x] Eğitim script'i, 3 tohum (GPU'da tahmini ~20 dk/tohum)
-- [ ] Val/test tahmin maskeleri (`scripts/predict_masks.py`)
-- [ ] Dice/IoU tablosu: sınıf başına ve şiddete göre, ortalama ± std
-- [ ] Öğrenme eğrisi grafiği
-- [ ] Hata örnekleri: hangi hasar türü kaçıyor? (leke ve doku karışıklığı beklenir)
+- [x] Val/test tahmin maskeleri (`scripts/predict_masks.py`)
+- [x] Dice/IoU tablosu: sınıf başına ve şiddete göre, ortalama ± std
+- [x] Öğrenme eğrisi grafiği
+- [x] Hata örnekleri: hangi hasar türü kaçıyor? (leke ve doku karışıklığı beklenir)
 - [x] Test: boş maskede Dice tanımlı mı, çıktı şekli `H×W` mi
 - [ ] Rapor: Yöntem → U-Net ve kayıp alt bölümü

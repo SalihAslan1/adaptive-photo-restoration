@@ -36,6 +36,18 @@ def predict_logits(model: torch.nn.Module, images: torch.Tensor) -> torch.Tensor
     return logits[..., :h, :w].float()
 
 
+def dilate_mask(mask: np.ndarray, px: int = 3) -> np.ndarray:
+    """Binary maskeyi px piksel genişletir ("pred_dilated" maske kaynağı, configs → evaluation.dilate_px).
+
+    Tahmin maskesinin kaçırdığı kenar piksellerini de deliğe katar; böylece hasar kalıntısı çıktıda kalmaz.
+    """
+    if px <= 0:
+        return mask.copy()
+    import cv2
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * px + 1, 2 * px + 1))
+    return cv2.dilate(mask.astype(np.uint8), k)
+
+
 @torch.no_grad()
 def predict_mask(model: torch.nn.Module, image: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
     """RGB uint8 H×W×3 → (binary maske uint8 0/1, sınıf maskesi uint8 0–4)."""

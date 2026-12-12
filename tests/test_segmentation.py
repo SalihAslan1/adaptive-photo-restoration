@@ -54,3 +54,42 @@ def test_loss_perfect_logits_low_and_wrong_high():
     assert loss(good, y)["loss"] < 0.01
     assert loss(bad, y)["loss"] > 5
     assert abs(soft_dice(good, y).item() - 1) < 1e-3
+
+
+def test_dilate_mask_grows_and_keeps_original():
+    from src.segmentation.predict import dilate_mask
+    m = np.zeros((32, 32), np.uint8)
+    m[16, 16] = 1
+    d = dilate_mask(m, 3)
+    assert d[16, 16] == 1 and d.sum() > 20 and d[16, 19] == 1 and d[16, 21] == 0
+    assert np.array_equal(dilate_mask(m, 0), m)
+
+
+def test_predict_split_writes_masks(tmp_path):
+    import csv
+    import json
+    from src.segmentation.evaluate import predict_split
+    from src.utils.io import read_mask, write_image, write_mask
+    rng = np.random.default_rng(0)
+    split_dir = tmp_path / "test"
+    rows = []
+    for i, sev in enumerate(["low", "high"]):
+        sid = f"08{i:02d}_v00"
+        img = rng.integers(0, 256, (64, 64, 3), dtype=np.uint8)
+        cm = np.zeros((64, 64), np.uint8); cm[10:20, 10:30] = 2
+        write_image(split_dir / sid / "clean.png", img)
+        write_image(split_dir / sid / "damaged.png", img)
+        write_mask(split_dir / sid / "mask.png", cm)
+        (split_dir / sid / "meta.json").write_text(json.dumps({"severity": sev}))
+        rows.append({"sample_id": sid, "source_id": f"08{i:02d}", "variant": 0, "severity": sev,
+                     "types": "tear", "area_ratio": 0.05, "aged": 0})
+    with open(split_dir / "index.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+    model = UNet(n_classes=5, base=8).eval()
+    df, metrics = predict_split(model, tmp_path, "test", seed=7, batch_size=2, num_workers=0)
+    assert len(df) == 2 and set(metrics) == {"all", "low", "medium", "high"}
+    for sid in df.sample_id:
+        pm = read_mask(split_dir / sid / "pred_mask_seed7.png")
+        pc = read_mask(split_dir / sid / "pred_class_seed7.png")
+        assert pm.shape == (64, 64) and set(np.unique(pm)) <= {0, 1}
+        assert np.array_equal(pm, (pc > 0).astype(np.uint8))

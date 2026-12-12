@@ -33,3 +33,6 @@ demo/flagged/
 .idea/
 Thumbs.db
 .DS_Store
+
+# Eğitim kuyruğu konsol çıktıları
+results/logs/*.out.txt
