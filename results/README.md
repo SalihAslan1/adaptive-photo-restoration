@@ -19,13 +19,14 @@ results/
 | `source_id` | str | `0812` |
 | `split` | str | `test` |
 | `method` | str | `telea` / `ns` / `pconv` / `conv` |
-| `seed` | int | `0` (klasiklerde `-1`) |
+| `seed` | int | `gt`: ağ tohumu, klasiklerde `-1` · `pred`/`pred_dilated`: **sistem tohumu N** = segmentasyon tohumu N'nin maskesi + PConv/Conv tohumu N (maske tohuma göre değiştiği için klasikler de her tohumda ayrı satır alır) |
 | `mask_source` | str | `gt` / `pred` / `pred_dilated` |
 | `severity` | str | `low` / `medium` / `high` |
 | `types` | str | `scratch+stain` |
-| `area_ratio` | float | `0.087` |
+| `area_ratio` | float | `0.087` (GT hasar oranı) |
+| `mask_ratio` | float | `0.094` (inpainting'e verilen maskenin oranı; gt'de area_ratio ile aynı) |
 | `psnr`, `ssim`, `lpips` | float | tam görüntü |
-| `psnr_hole`, `mae_hole`, `lpips_hole` | float | yalnızca hasarlı bölge |
+| `psnr_hole`, `mae_hole`, `lpips_hole` | float | yalnızca hasarlı bölge. **Her maske kaynağında GT hasar maskesi üzerinde** hesaplanır: tahmin maskesinin kaçırdığı pikseller de cezalandırılır |
 | `time_ms` | float | inpainting süresi |
 | `device` | str | `cpu` / `cuda` |
 
