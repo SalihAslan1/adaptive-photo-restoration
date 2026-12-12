@@ -9,7 +9,7 @@ Hepsi proje kökünden çalıştırılır: `python scripts/<ad>.py --config conf
 |---|---|---|---|
 | `prepare_data.py` | A | `splits.json` + val/test hasarlı kümeleri | `data/processed/{val,test}/` |
 | `train_segmentation.py --seed N` | A | Segmentasyon U-Net'i eğitimi | `checkpoints/segmentation/seedN/` |
-| `predict_masks.py` | A | Val/test tahmin maskeleri (3 tohum) | `pred_mask_seedN.png` |
+| `predict_masks.py` | A | Val/test tahmin maskeleri (3 tohum) + Dice/IoU tablosu + öğrenme eğrisi | `pred_mask_seedN.png`, `pred_class_seedN.png`, `results/tables/segmentation.csv` |
 | `train_inpainting.py --model {pconv,conv} --seed N` | B | Inpainting ağı eğitimi | `checkpoints/inpainting/{model}/seedN/` |
 | `run_benchmark.py --split S --mask-source M` | B | Tüm yöntemleri çalıştırıp metrikleri hesaplar | `results/raw/{S}_{M}.csv` |
 | `extract_features.py --split S --mask-source M` | A | Özellik çıkarımı | `results/features_{S}_{M}.csv` |
