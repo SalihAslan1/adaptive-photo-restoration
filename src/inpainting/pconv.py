@@ -32,13 +32,15 @@ class PartialConv2d(nn.Conv2d):
     def forward(self, x: torch.Tensor, mask: torch.Tensor) -> tuple[torch.Tensor, torch.Tensor]:
         if mask.shape[1] == 1 and x.shape[1] != 1:
             mask = mask.expand(-1, x.shape[1], -1, -1)
-        with torch.no_grad():
-            msum = F.conv2d(mask.to(x.dtype), self._ones.to(x.dtype), None,
-                            self.stride, self.padding, self.dilation)
-            new_mask = (msum > 0).to(x.dtype)
+        # Maske toplamı AMP altında da float32 hesaplanır (bf16, 256'dan büyük tam sayıları kesin tutamaz)
+        with torch.no_grad(), torch.autocast(device_type=x.device.type, enabled=False):
+            msum = F.conv2d(mask.float(), self._ones.float(), None, self.stride, self.padding, self.dilation)
+            new_mask = (msum > 0).float()
             ratio = self._window / msum.clamp(min=1.0) * new_mask
+        mask = mask.to(x.dtype)
         raw = F.conv2d(x * mask, self.weight, None, self.stride, self.padding, self.dilation, self.groups)
-        out = raw * ratio
+        out = raw * ratio.to(raw.dtype)
+        new_mask = new_mask.to(raw.dtype)
         if self.bias is not None:
             out = out + self.bias.view(1, -1, 1, 1) * new_mask
         return out, new_mask

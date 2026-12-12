@@ -17,3 +17,5 @@ segmentation:
 inpainting:
   pconv:
     epochs: 1
+    finetune_epochs: 0
+    batch_size: 4

@@ -50,6 +50,11 @@ inpainting:
     lr: 2.0e-4
     base_channels: 32
     loss_weights: {valid: 1.0, hole: 6.0, perceptual: 0.05, style: 120.0, tv: 0.1}
+    finetune_epochs: 8         # son N epoch: encoder BN dondurulur (Liu ve ark. ince ayar adımı)
+    finetune_lr: 5.0e-5
+    val_limit: 500             # her epoch val kümesinden eşit aralıklı 500 örnek (hız için)
+    num_workers: 12
+    pretrained_vgg: true       # algısal/stil kaybı için ImageNet VGG16 (ilk çalıştırmada iner)
 
 selector:
   quality_metric: lpips_hole
