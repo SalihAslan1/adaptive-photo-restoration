@@ -33,6 +33,14 @@ segmentation:
   batch_size: 16
   lr: 1.0e-3
   loss: ce_dice
+  base_channels: 32            # U-Net kanalları 32→64→128→256 (+256 darboğaz)
+  weight_decay: 1.0e-4
+  dice_weight: 1.0             # L = CE_w + λ·(1 − Dice)
+  # CE sınıf ağırlıkları: 600 train örneğinde ölçülen piksel frekanslarının ters karekökü
+  # (frekans: arka plan .883, çizik .014, yırtık .033, leke .033, eksik .038)
+  class_weights: [1.0, 8.0, 5.2, 5.2, 4.8]
+  select_metric: val_dice_binary   # en iyi checkpoint seçimi (restorasyon binary maskeyi kullanır)
+  num_workers: 12
 
 inpainting:
   classical_radius: 3          # cv2.inpaint inpaintRadius

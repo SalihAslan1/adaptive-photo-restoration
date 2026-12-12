@@ -18,15 +18,16 @@ Hepsi proje kökünden çalıştırılır: `python scripts/<ad>.py --config conf
 | `make_tables.py` | B | Tüm tablolar ve şekiller | `results/tables/`, `report/figures/` |
 | `run_all_training.ps1` | Ortak | Gece eğitim kuyruğu (GPU tek ise sırayla) | — |
 
-## Gece eğitim kuyruğu (örnek `run_all_training.ps1`)
+## Gece eğitim kuyruğu (`run_all_training.ps1`)
 ```powershell
-foreach ($s in 0,1,2) { python scripts/train_segmentation.py --seed $s }
-foreach ($s in 0,1,2) { python scripts/train_inpainting.py --model pconv --seed $s }
+powershell -ExecutionPolicy Bypass -File scripts/run_all_training.ps1 -Steps seg          # yalnız segmentasyon
+powershell -ExecutionPolicy Bypass -File scripts/run_all_training.ps1 -Steps seg,pconv    # B hazır olunca
 ```
+Koşular sırayla çalışır, çıktılar `results/logs/<ad>.out.txt` dosyasına yazılır, hata veren koşu kuyruğu durdurmaz.
 > GPU tek bilgisayardaysa iki kişinin eğitimleri bu kuyrukta sırayla koşar.
 > Diğer kişi o sırada CPU işlerine (klasik yöntemler, özellikler) bakar. Yedek olarak Colab kullanılabilir.
 
 ## Yapılacaklar
 - [ ] Ortak argümanlar: `--config`, `--seed`, `--debug` (debug: 10 örnek, 1 epoch)
 - [ ] Her script `--debug` ile 1 dakikada uçtan uca çalışabilmeli
-- [ ] `run_all_training.ps1`
+- [x] `run_all_training.ps1`
