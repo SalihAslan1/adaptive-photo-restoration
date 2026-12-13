@@ -23,17 +23,12 @@ Classroom'a yalnızca `.ipynb` yükleniyor. Değerlendiren kişinin repo olmadan
 
 Raporda GitHub linki her durumda verilir.
 
-## Bölümler (rapor sırasıyla aynı)
-1. Kurulum, kütüphaneler, tohum sabitleme, bayraklar
-2. Veri: DIV2K, ayrım, hasar sentezi örnekleri (4 tür × 3 şiddet)
-3. Hasar segmentasyonu: model, (isteğe bağlı) eğitim, Dice/IoU tablosu, öğrenme eğrisi
-4. Restorasyon: Telea, NS, PConv. Model ve (isteğe bağlı) eğitim, örnek çıktılar
-5. Özellik çıkarımı ve seçiciler: etiketler, kural tabanlı, RF, özellik önemleri
-6. Deneysel sonuçlar: sistem karşılaştırması, şiddete göre tablo, Wilcoxon, kalite–süre grafiği
-7. Ablasyonlar: özellikler, kısmi evrişim, maske doğruluğu
-8. Başarısızlık analizi
-9. Birim testleri (`!pytest` ya da hücre içi `assert`'ler)
-10. Mini demo: tek görüntüde uçtan uca akış
+## Bölümler (hocanın `BIL458_Proje_Notebook_Sablonu.ipynb` sırası)
+Başlık hücresi (proje başlığı, ekip ad/no, dersi veren) →
+0. Ortam ve tekrar üretilebilirlik (bayraklar, depo/QUICK paketi, tohum) · 1. Veri seti (ayrım, sızıntı kontrolü, dağılım) ·
+2. Ön işleme ve veri artırma · 3. Temel çizgi · 4. Önerilen yöntem (denklemler + birebir kod) · 5. Eğitim (eğriler, seçici eğitimi) ·
+6. Değerlendirme (3 tohum; segmentasyon, sistemler, Wilcoxon, yöntem × şiddet, karmaşıklık) · 7. Ablasyon (Δ tablosu) ·
+8. Başarısızlık analizi (en kötü 5) · 9. Birim testleri (+ tekrar üretilebilirlik) · 10. Demo (`demo(yol)`)
 
 Her bölümün başında, neyin yapıldığını ve neden yapıldığını anlatan bir Markdown hücresi olmalı (kod düzeni ve yorum puanı için).
 

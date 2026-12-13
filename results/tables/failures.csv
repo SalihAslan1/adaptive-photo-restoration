@@ -4,6 +4,3 @@ sample_id,severity,types,area_ratio,dice,missed_ratio,rf_choice,label,lpips_hole
 0842_v06,high,stain,0.2033,1.0,0.0,telea,pconv,0.7588,0.5523,seçici
 0807_v05,high,stain,0.2811,0.995,0.0058,pconv,pconv,0.7166,0.7166,hasar büyük
 0852_v02,high,missing,0.299,0.9869,0.0072,telea,pconv,0.7013,0.555,seçici
-0891_v02,high,stain,0.242,0.9979,0.0005,telea,telea,0.6971,0.6956,hasar büyük
-0865_v09,medium,stain+missing,0.1298,0.9993,0.0014,telea,pconv,0.6938,0.4918,seçici
-0857_v03,high,scratch+missing,0.1636,0.9993,0.0011,telea,pconv,0.6858,0.5209,seçici

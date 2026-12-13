@@ -1,7 +1,8 @@
 # report/ — Proje raporu
 
 **Sorumlu:** Ortak · **Teslim:** PDF, 13 Aralık 22:00
-**Şablon:** Classroom'daki "BİL458 Proje Rapor Şablonu" (.docx). Başlık sırası değiştirilmez.
+**Şablon:** hocanın `BIL458_Proje_Rapor_Sablonu.pdf` dosyası. Başlık sırası değiştirilmez.
+**Doldurulmuş malzemeler (sayılar, tablolar, algoritma kutusu, Özet taslağı):** [rapor_malzemeleri.md](rapor_malzemeleri.md)
 **Uzunluk:** Kapak ve kaynakça hariç **8–15 sayfa**.
 
 ## Klasör
@@ -15,16 +16,17 @@ report/
 ## Bölüm dağılımı
 | # | Bölüm | Uzunluk | Yazan | İçerik |
 |---|---|---|---|---|
-| 1 | Kapak | — | A | Başlık, ders, isimler, numaralar, tarih |
-| 2 | Özet | 200–250 kelime | Ortak (son iş) | Amaç, yöntemler, veri, **temel nicel bulgu** |
-| 3 | Giriş | 1–2 s | **A** | Problem (eski fotoğraf arşivleri), literatür (≥ 3 kaynak), yöntem gerekçesi, **hipotez H1/H2** |
-| 4 | Yöntem | 2–4 s | **A:** segmentasyon, özellikler, seçici · **B:** Telea, NS, PConv, kayıp | Formüller, **akış diyagramı**, algoritma kutusu, **Big-O tablosu** |
-| 5 | Uygulama | 2–4 s | **A:** veri seti, ayrım, hasar sentezi · **B:** eğitim, hiperparametreler, donanım | Lisans, boyut, ön işleme, varsayımlar, kod yapısı |
-| 6 | Deneysel Sonuçlar | 1–3 s | **B** (seçici tablolarını A verir) | Tablolar, öğrenme eğrileri, baseline, **ablasyon**, ortalama ± std |
-| 7 | Tartışma | 1–2 s | Ortak | Sonuçların anlamı, güçlü/zayıf yönler, **başarısızlık analizi**, alternatiflerle beklenen fark |
-| 8 | Test Süreçleri ve Etik | 1 s | **A** | Birim testleri, **veri sızıntısı önlemi**, yanlılık, gizlilik, lisans |
-| 9 | Sonuç ve Öneriler | 0.5–1 s | Ortak | Katkılar, sınırlılıklar, gelecek çalışmalar |
-| 10 | Kaynakça | — | Ortak | IEEE, metinde [1], [2], ... |
+| — | Kapak | — | A | Başlık; ekip tablosu (ad, no, **katkı %**); dersi veren; teslim tarihi; notebook/repo bağlantısı |
+| — | Özet + Anahtar kelimeler | 200–250 kelime, tek paragraf | Ortak (son iş) | Problem → yöntem → veri → **ana nicel bulgu (x ± y)** → sonuç; kaynak/şekil yok; 3–5 anahtar kelime |
+| 1 | Giriş | 1–2 s | **A** | Problem, literatür (≥ 3 kaynak, [1]), güçlü/zayıf yönler, **"Araştırma sorusu:"**, **"Katkılar:"** madde listesi |
+| 2 | Yöntem | 2–4 s | **A:** segmentasyon, özellikler, seçici · **B:** Telea, NS, PConv, kayıp | 2.1 Problem tanımı, 2.2 Kayıp (numaralı denklemler), 2.3 Mimari + **Algoritma kutusu**, **Şekil 1 akış diyagramı**, 2.4 **Karmaşıklık: Big-O + parametre + MAC/FLOP + çıkarım süresi** |
+| 3 | Uygulama | 2–4 s | **A:** veri seti, ayrım, hasar sentezi · **B:** eğitim, hiperparametreler, donanım | **Tablo 1: Deney düzeneği** (veri, sayılar, çözünürlük, optimizasyon, artırma, donanım, tohumlar) |
+| 4 | Deneysel Sonuçlar | 1–3 s | **B** (seçici tablolarını A verir) | **Tablo 2** test sonuçları, **Tablo 3** ablasyon (**Δ sütunu**), **Şekil 2** kayıp eğrileri, **Şekil 3** nitel örnekler |
+| 5 | Tartışma | 1–2 s | Ortak | Araştırma sorusuna yanıt, güçlü/zayıf yönler, **en kötü 3–5 örnek ve nedenleri**, genellenebilirlik |
+| 6 | Test Süreçleri ve Etik | 1 s | **A** | Birim testleri, **veri sızıntısı önlemi**, lisans, gizlilik, yanlılık |
+| 7 | Sonuç ve Öneriler | 0.5–1 s | Ortak | Ana bulgu sayısal, katkılar, sınırlılıklar, somut gelecek çalışma |
+| — | Kaynakça | — | Ortak | IEEE, ilk geçiş sırasına göre [1], [2], ... |
+| — | Ek A. Kod | ≤ 2–3 s | Ortak | Kritik fonksiyonlar (liste: rapor_malzemeleri.md) |
 
 ## Big-O tablosu (Yöntem bölümü için taslak)
 | Bileşen | Karmaşıklık | Not |
@@ -56,7 +58,7 @@ report/
 > Künyeleri (sayfa, cilt) yazmadan önce Google Scholar'dan doğrulayın.
 
 ## Yapılacaklar
-- [ ] Şablonu indirip `BIL458_Rapor.docx` oluşturma
+- [ ] Şablondan raporu oluşturma (Word/Google Docs; `rapor_malzemeleri.md`'deki tablolar hazır)
 - [x] Akış diyagramı → `figures/pipeline.png` (matplotlib)
 - [ ] Her kişi kendi bölümünün taslağı (Cumartesi akşamı)
 - [ ] Tüm tablo ve şekiller numaralı ve metinde atıflı mı?

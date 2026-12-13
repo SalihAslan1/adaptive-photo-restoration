@@ -65,9 +65,9 @@ Benchmark süreleri CPU'da (`scripts/run_all_benchmarks.ps1`, ağlar `--device c
 - **Maske ablasyonu:** gt → pred kaybı küçük (PConv LPIPS 0.251 → 0.258; segmentasyon Dice 0.994).
   `pred_dilated` (3 px) bütün yöntemleri belirgin kötüleştiriyor (PConv 0.326): maske zaten isabetli olduğundan
   genişletme yalnızca bağlam piksellerini siliyor. → `mask_ablation.csv`
-- **Başarısızlık analizi** (`failures.csv`, `report/figures/failures.png`): adaptif sistemin (RF, tohum 0) en kötü 8 örneğinin
-  6'sında hata seçicide: büyük, tek parça lekelerde (alan %20–30) Telea seçilmiş, PConv gerekirdi. Maske hatası
-  yok (Dice ≥ 0.987). Kalan 2 örnekte hasar her yöntem için fazla büyük.
+- **Başarısızlık analizi** (`failures.csv`, `report/figures/failures.png`): adaptif sistemin (RF, tohum 0) en kötü 5 örneğinin
+  4'ünde hata seçicide: büyük, tek parça lekelerde (alan %20–30) Telea seçilmiş, PConv gerekirdi. Maske hatası
+  yok (Dice ≥ 0.987). Kalan 1 örnekte hasar her yöntem için fazla büyük.
 
 ## Yapılacaklar
 - [x] `metrics.py` + testler (aynı görüntüde PSNR=∞ ya da tavan değeri, MAE=0; SSIM=1)
