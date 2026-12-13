@@ -28,12 +28,22 @@ Seçici hem GT hem de tahmin maskesiyle çalışabilmelidir.
 FEATURE_GROUPS = {"area": [...], "width": [...], "geometry": [...], "context": [...], "type": [...]}
 ```
 
+## Uygulama notları
+- Genişlik `w ≈ 2·DT − 1` (k px çizgide w = k; testli). `elongation` ve `compactness` [1, 1000] aralığına kırpılır.
+- Tür oranları hasarlı pikseller içindeki paydır (toplamı 1). `class_mask` yoksa 0.
+- Toplu çıkarım: `python scripts/extract_features.py` (val+test × gt/pred/pred_dilated, ~40 s).
+  Tohum sütunu benchmark CSV'siyle aynı anlamda: `gt` → -1, `pred`/`pred_dilated` → segmentasyon tohumu N.
+  `gt_area_ratio` gerçek hasar oranıdır; özellik olan `area_ratio` seçiciye verilen maskeden gelir.
+- Kontrol (val): NaN yok. Tahmin maskesinden çıkan özellikler GT'dekilerle neredeyse aynı (korelasyon ≥ 0.93),
+  tek istisna `n_components` (0.55): tahmin maskesindeki küçük sahte parçalar bileşen sayısını şişirir.
+  Tek türlü örneklerde medyan genişlik çizik 3.6 · yırtık 10.8 · eksik 16.4 · leke 33.8 px; uzama çizikte 25, lekede 2.4.
+
 ## Karmaşıklık (rapora)
 Bağlı bileşenler, mesafe dönüşümü ve iskelet $O(HW)$. Toplam özellik çıkarımı $O(HW)$.
 
 ## Yapılacaklar
-- [ ] `extract_features` + `FEATURE_GROUPS`
-- [ ] Boş maskede (hasar yok) tanımlı değerler döndürme (sıfır, NaN değil)
-- [ ] Val/test için toplu çıkarım → `results/features_{split}_{mask_source}.csv`
+- [x] `extract_features` + `FEATURE_GROUPS`
+- [x] Boş maskede (hasar yok) tanımlı değerler döndürme (sıfır, NaN değil)
+- [x] Val/test için toplu çıkarım → `results/features_{split}_{mask_source}.csv`
 - [ ] Özellik dağılımları (şiddete göre kutu grafiği): rapor için
-- [ ] Testler: 3 px kalınlığında çizilmiş çizgide `width_mean ≈ 3`; dolu karede `solidity ≈ 1`
+- [x] Testler: 3 px kalınlığında çizilmiş çizgide `width_mean ≈ 3`; dolu karede `solidity ≈ 1`
