@@ -55,6 +55,8 @@ inpainting:
     val_limit: 500             # her epoch val kümesinden eşit aralıklı 500 örnek (hız için)
     num_workers: 12
     pretrained_vgg: true       # algısal/stil kaybı için ImageNet VGG16 (ilk çalıştırmada iner)
+    time_budget_min: null      # tohum başına süre bütçesi (dk): epochs planlı üst sınır, sığan epoch kadar
+                               # eğitilir, ince ayar fazı orantılı olarak sona kaydırılır (--time-budget-min)
 
 selector:
   quality_metric: lpips_hole

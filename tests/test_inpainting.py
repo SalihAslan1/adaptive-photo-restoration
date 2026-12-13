@@ -110,3 +110,21 @@ def test_loss_runs_and_backprops():
 def test_unknown_method_raises():
     with pytest.raises(ValueError):
         get_inpainter("foo")
+
+
+def test_budget_schedule():
+    from src.inpainting.train import budget_schedule
+    # Bütçe yok → plan aynen
+    assert budget_schedule(40, 8, 0, 0, 0.0, None) == (40, 8)
+    assert budget_schedule(40, 8, 5, 5, 250.0, None) == (40, 8)
+    # 13 dk bütçe, epoch 50 s → 15 epoch sığar, ince ayar 8·15/40 = 3
+    assert budget_schedule(40, 8, 1, 1, 50.0, 13 * 60) == (15, 3)
+    # Bütçe bol → planlanandan fazla olmaz
+    assert budget_schedule(40, 8, 1, 1, 10.0, 3600) == (40, 8)
+    # Bütçe aşıldı → tamamlanan epoch'ta durur, ince ayar en az 1 ama epoch sayısından az
+    eff, ft = budget_schedule(40, 8, 3, 3, 900.0, 600)
+    assert eff == 3 and 1 <= ft <= 2
+    # Resume: bu çalıştırmada 2 epoch 100 s, toplam 10 epoch bitmiş → 10 + (600-100)//50 = 20
+    assert budget_schedule(40, 8, 10, 2, 100.0, 600) == (20, 4)
+    # İnce ayar planlanmamışsa 0
+    assert budget_schedule(40, 0, 1, 1, 50.0, 600)[1] == 0

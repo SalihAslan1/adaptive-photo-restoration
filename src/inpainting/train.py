@@ -34,6 +34,25 @@ LOG_FIELDS = [
 ]
 
 
+def budget_schedule(planned: int, finetune_planned: int, last_epoch: int, run_epochs: int, elapsed_s: float,
+                    budget_s: float | None) -> tuple[int, int]:
+    """Süre bütçesine göre (etkin epoch sayısı, ince ayar epoch sayısı).
+
+    last_epoch: tamamlanan son epoch · run_epochs/elapsed_s: bu çalıştırmada tamamlanan epoch ve geçen süre.
+    Ortalama epoch süresinden kalan bütçeye kaç epoch sığacağı tahmin edilir; etkin epoch sayısı hiçbir zaman
+    planlanandan fazla ve tamamlanmış epoch sayısından az olmaz. İnce ayar fazı (encoder BN dondurma +
+    düşük LR) kesilen takvimde de sona taşınır ve aynı oranda kısalır (40'ta 8 → 15'te 3).
+    """
+    if not budget_s or run_epochs == 0:
+        eff = planned
+    else:
+        avg = elapsed_s / run_epochs
+        fit = int((budget_s - elapsed_s) // avg) if avg > 0 else planned
+        eff = max(last_epoch, min(planned, last_epoch + max(fit, 0)))
+    ft = 0 if finetune_planned <= 0 else max(1, round(finetune_planned * eff / planned))
+    return eff, min(ft, max(eff - 1, 0))
+
+
 def count_parameters(model: torch.nn.Module) -> int:
     return sum(p.numel() for p in model.parameters())
 
@@ -94,11 +113,16 @@ def evaluate(model, loader, device) -> dict[str, float]:
 
 
 def train_inpainting(cfg: dict, model_name: str, seed: int, *, debug: bool = False,
-                     num_workers: int | None = None, epochs: int | None = None, resume: bool = False) -> dict:
+                     num_workers: int | None = None, epochs: int | None = None, resume: bool = False,
+                     time_budget_min: float | None = None) -> dict:
     icfg = cfg["inpainting"]
     pcfg = icfg["pconv"]          # Conv ablasyonu da aynı hiperparametrelerle eğitilir (adil karşılaştırma)
-    epochs = epochs or pcfg["epochs"]
-    finetune_epochs = min(pcfg.get("finetune_epochs", 0), max(epochs - 1, 0))
+    planned_epochs = epochs or pcfg["epochs"]
+    finetune_planned = min(pcfg.get("finetune_epochs", 0), max(planned_epochs - 1, 0))
+    if time_budget_min is None:
+        time_budget_min = pcfg.get("time_budget_min")
+    budget_s = float(time_budget_min) * 60 if time_budget_min else None
+    epochs, finetune_epochs = budget_schedule(planned_epochs, finetune_planned, 0, 0, 0.0, budget_s)
     num_workers = pcfg.get("num_workers", 8) if num_workers is None else num_workers
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     set_seed(seed)
@@ -114,7 +138,8 @@ def train_inpainting(cfg: dict, model_name: str, seed: int, *, debug: bool = Fal
     loss_fn = InpaintingLoss(pcfg.get("loss_weights"), pretrained_vgg=pcfg.get("pretrained_vgg", True)).to(device)
     opt = torch.optim.Adam(model.parameters(), lr=pcfg["lr"])
     finetune_lr = pcfg.get("finetune_lr", pcfg["lr"] / 4)
-    meta = {"model": model_name, "base_channels": base, "seed": seed}
+    meta = {"model": model_name, "base_channels": base, "seed": seed, "planned_epochs": planned_epochs,
+            "time_budget_min": time_budget_min}
 
     start_epoch, best = 1, float("inf")
     last_path = ckpt_dir / "last.pt"
@@ -129,11 +154,15 @@ def train_inpainting(cfg: dict, model_name: str, seed: int, *, debug: bool = Fal
 
     commit = git_commit()
     print(f"[{model_name} seed {seed}] {count_parameters(model) / 1e6:.2f}M parametre · {len(train_dl.dataset)} train "
-          f"örneği/epoch · {len(val_dl.dataset)} val · {epochs} epoch (son {finetune_epochs} ince ayar) · {device} "
-          f"· {num_workers} işçi · commit {commit}", flush=True)
+          f"örneği/epoch · {len(val_dl.dataset)} val · {planned_epochs} epoch planlı (son {finetune_planned} ince ayar)"
+          f"{f' · süre bütçesi {time_budget_min} dk' if budget_s else ''} · {device} · {num_workers} işçi "
+          f"· commit {commit}", flush=True)
 
-    for epoch in range(start_epoch, epochs + 1):
+    run_start, done_this_run, in_finetune = time.perf_counter(), 0, False
+    epoch = start_epoch
+    while epoch <= epochs:
         finetune = epoch > epochs - finetune_epochs
+        in_finetune = in_finetune or finetune
         for g in opt.param_groups:
             g["lr"] = finetune_lr if finetune else pcfg["lr"]
         model.train()
@@ -177,4 +206,17 @@ def train_inpainting(cfg: dict, model_name: str, seed: int, *, debug: bool = Fal
               f"{train['train_loss']:.4f} (hole {train['train_hole']:.4f}) · val MAE_hole {val['val_mae_hole']:.2f} "
               f"PSNR_hole {val['val_psnr_hole']:.2f} · {row['epoch_time_s']:.0f}s{' *' if is_best else ''}", flush=True)
 
-    return {"best": best, "checkpoint": str(ckpt_dir / "best.pt"), "log": str(log_path)}
+        # Süre bütçesi: ince ayar başlamadan önce etkin epoch sayısını yeniden tahmin et
+        done_this_run += 1
+        if budget_s and not in_finetune:
+            new_epochs, new_ft = budget_schedule(planned_epochs, finetune_planned, epoch, done_this_run,
+                                                 time.perf_counter() - run_start, budget_s)
+            if new_epochs != epochs:
+                print(f"[{model_name} seed {seed}] süre bütçesi: {epochs} → {new_epochs} epoch "
+                      f"(son {new_ft} ince ayar)", flush=True)
+            epochs, finetune_epochs = new_epochs, new_ft
+        epoch += 1
+
+    stopped = epochs < planned_epochs
+    return {"best": best, "checkpoint": str(ckpt_dir / "best.pt"), "log": str(log_path),
+            "epochs": epochs, "planned_epochs": planned_epochs, "stopped_by_budget": stopped}
