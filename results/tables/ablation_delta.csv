@@ -1,0 +1,11 @@
+grup,varyant,lpips_hole,lpips_std,acc,delta_lpips,delta_acc,mae_hole,delta_mae
+"Seçici özellikleri (RF, test, pred)",area+width+geometry+context+type,0.245539,0.006678,0.563,0.0,0.0,,
+"Seçici özellikleri (RF, test, pred)",area+width+geometry+context,0.245363,0.006592,0.564,-0.000176,0.001,,
+"Seçici özellikleri (RF, test, pred)",area+width+geometry,0.260082,0.008011,0.479,0.014543,-0.084,,
+"Seçici özellikleri (RF, test, pred)",area+width,0.262709,0.007597,0.461667,0.01717,-0.101333,,
+"Seçici özellikleri (RF, test, pred)",area,0.265892,0.006705,0.407,0.020353,-0.156,,
+"Kısmi evrişim (tohum 0, gt)",PConv (kısmi evrişim),0.265255,0.0,,0.0,,18.065775,0.0
+"Kısmi evrişim (tohum 0, gt)",Conv (sıradan evrişim + maske kanalı),0.236096,0.0,,-0.029159,,19.210269,1.144493
+"Maske kaynağı (PConv, 3 tohum)",GT maske (üst sınır),0.251063,0.01066,,-0.007304,,18.164548,-0.314351
+"Maske kaynağı (PConv, 3 tohum)",Tahmin maskesi (sistem),0.258367,0.010544,,0.0,,18.478898,0.0
+"Maske kaynağı (PConv, 3 tohum)",Tahmin + 3 px genişletme,0.325557,0.012399,,0.06719,,21.014691,2.535793

@@ -1,0 +1,6 @@
+model,params_M,GFLOPs,GMACs,cpu_ms,gpu_ms
+U-Net segmentasyon,3.3504,15.5357,7.7679,42.0441,1.7698
+PConv U-Net,6.45,4.9871,2.4936,25.9453,5.2674
+Conv U-Net (ablasyon),6.4516,4.9325,2.4663,17.71,2.5072
+Telea (OpenCV),0.0,,,5.2645,
+Navier–Stokes (OpenCV),0.0,,,5.41,

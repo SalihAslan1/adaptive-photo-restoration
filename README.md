@@ -1,7 +1,8 @@
 # Hasar Türü ve Şiddetine Dayalı Adaptif Fotoğraf Restorasyonu
 
 > BİL458 Bilgisayarlı Görme — Dönem Projesi (2026–2027 Güz)
-> Ekip: **Kişi A** — _Ad Soyad, No_ · **Kişi B** — _Ad Soyad, No_
+> Ekip: **Kişi A** — Salih Kerim Aslan (23120205009) · **Kişi B** — Ahmet Emin Çakır (23120205007)  
+> Dersi veren: Doç. Dr. Murat GEZER
 
 Çizik, yırtık, leke ve eksik bölge içeren fotoğrafları onarmak için **hasarı tespit eden, hasarın
 özelliklerini ölçen ve buna göre en uygun restorasyon algoritmasını otomatik seçen** bir sistem
