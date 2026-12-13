@@ -1,0 +1,4 @@
+seed,rule_width_max,rule_area_ratio,rule_elongation,rule_val_acc,rf_max_depth,rf_min_samples_leaf,rf_cv_acc,features_ms,rule_ms,rf_ms
+0,18.3604,0.17877,1.14515,0.5125,,5,0.5375,2.4043,0.0,8.7921
+1,18.3604,0.178406,1.104064,0.579,,1,0.571,2.36535,0.0,8.93545
+2,18.575199,0.178005,1.103221,0.5235,,1,0.5195,2.3902,0.0,8.9251

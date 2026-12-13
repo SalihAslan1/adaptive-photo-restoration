@@ -58,14 +58,43 @@ Seçici bir yöntem seçtikten sonra o yöntemin çıktısı benchmark'tan okunu
 RF'yi özellik alt kümeleriyle eğitin: `area` → `area+width` → `area+width+geometry` → tümü.
 Sonuç tablosu ve grafiği `results/tables/ablation_features.csv` dosyasına yazılır.
 
+## Çalıştırma
+```
+powershell -ExecutionPolicy Bypass -File scripts/run_all_benchmarks.ps1   # ~24 dk, ağlar CPU'da (süre ölçümü)
+python scripts/evaluate_selectors.py                                     # ~2 dk → results/tables/selector*.csv
+```
+Kural eşikleri val'de **etiket doğruluğuna** göre seçildi. Seçim süresi = özellik çıkarımı (~2,4 ms) + sınıflandırıcı
+(RF 300 ağaç, tek örnek, tek çekirdek ~8,9 ms). Segmentasyon süresi bütün sistemlerde ortak olduğu için eklenmedi.
+
+## Sonuçlar (test, `pred` maskesi, 3 tohum, ortalama ± std)
+| Sistem | LPIPS_hole ↓ | MAE_hole ↓ | Süre (ms, seçim dahil) | Etiket doğruluğu | Seçim T/NS/PC (%) |
+|---|---|---|---|---|---|
+| Hep Telea | 0.2767 ± 0.0004 | 16.05 | 6.0 | 0.234 | 100/0/0 |
+| Hep NS | 0.2736 ± 0.0005 | 15.79 | 6.3 | 0.272 | 0/100/0 |
+| Hep PConv | 0.2584 ± 0.0105 | 18.48 | 24.0 | 0.494 | 0/0/100 |
+| Rastgele | 0.2718 ± 0.0045 | 16.80 | 12.1 | 0.322 | 32/34/34 |
+| Kural tabanlı | 0.2548 ± 0.0097 | 17.92 | 23.2 | 0.553 | 0/15/85 |
+| **RF** | **0.2455 ± 0.0067** | 16.95 | 26.6 (inpainting 15.4 + seçim 11.2) | 0.563 | 20/26/54 |
+| Oracle | 0.2235 ± 0.0060 | 16.73 | 14.7 | 1.000 | 23/27/49 |
+
+- RF, "Hep PConv"tan hem daha iyi kalite (LPIPS_hole −%5) hem %36 daha kısa inpainting süresi veriyor; Wilcoxon (eşli,
+  her tohumda ayrı) p < 1e-3 (LPIPS) ve p < 1e-60 (süre) → `results/tables/selector_wilcoxon.csv`. Ancak seçim maliyeti
+  (11 ms) dahil edildiğinde toplam süre PConv'dan biraz uzun: maliyetin çoğu 300 ağaçlı RF'nin tek örnek tahmini.
+- Kalitenin "Hep PConv"tan iyi çıkması: örneklerin ~%50'sinde klasik yöntemler PConv'dan (ε içinde) iyi ya da eşit;
+  yöntemler tamamlayıcı. Oracle bunun üst sınırını gösteriyor (0.2235, 14.7 ms).
+- Etiket doğruluğu orta (0.56): Telea ve NS çoğu örnekte neredeyse eşit kalitede (karışıklık matrisinde en çok
+  karışan çift), bu hatalar kaliteyi pek etkilemiyor.
+- Ablasyon: bağlam özellikleri (halka gradyanı/varyansı) doğruluğu 0.48 → 0.56 çıkarıyor; tür oranları ek katkı yapmıyor.
+- ε duyarlılığı (val): ε = 0 → PConv %53, 0.05 → %47, 0.10 → %42.
+
 ## Yapılacaklar
-- [ ] `make_labels` + etiket dağılımı (sınıf dengesizliği var mı?)
-- [ ] ε duyarlılık analizi (0.02, 0.05, 0.10)
-- [ ] Kural tabanlı seçici + grid search
-- [ ] RF + GroupKFold + özellik önemleri
-- [ ] Baseline'lar ve Oracle
-- [ ] Test karşılaştırma tablosu (3 tohum, ortalama ± std)
-- [ ] Özellik ablasyonu
-- [ ] Karışıklık matrisi: seçici en çok hangi yöntemleri karıştırıyor?
-- [ ] Testler: tek sınıflı veriyle `fit` hata vermiyor; `predict` geçerli yöntem adı döndürüyor
+- [x] `make_labels` + etiket dağılımı (sınıf dengesizliği var mı?)
+- [x] ε duyarlılık analizi (0.02, 0.05, 0.10)
+- [x] Kural tabanlı seçici + grid search
+- [x] RF + GroupKFold + özellik önemleri
+- [x] Baseline'lar ve Oracle
+- [x] Test karşılaştırma tablosu (3 tohum, ortalama ± std)
+- [x] Özellik ablasyonu
+- [x] Karışıklık matrisi: seçici en çok hangi yöntemleri karıştırıyor?
+- [x] Testler: tek sınıflı veriyle `fit` hata vermiyor; `predict` geçerli yöntem adı döndürüyor
 - [ ] Rapor: Yöntem → seçici alt bölümü, algoritma kutusu ve Big-O (RF tahmini $O(T\cdot d)$)
