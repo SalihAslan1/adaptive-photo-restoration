@@ -47,12 +47,34 @@ Döngü: her örnek × her yöntem {telea, ns, pconv, conv} × her tohum (klasik
 - Her biri için neden: maske kaçırdı mı, seçici yanlış yöntemi mi seçti, yoksa hasar yöntemin yapabileceğinden büyük müydü?
   Sonuçlar A'nın özellik değerleriyle birlikte yorumlanır.
 
+## Sonuçlar (test; `python scripts/make_report_tables.py`)
+Benchmark süreleri CPU'da (`scripts/run_all_benchmarks.ps1`, ağlar `--device cpu`), LPIPS GPU'da.
+
+| Yöntem (gt maske) | LPIPS_hole düşük / orta / yüksek / tümü | MAE_hole tümü | Süre (ms) |
+|---|---|---|---|
+| Telea | 0.158 / 0.275 / 0.366 / **0.266** | 15.57 | 6.0 |
+| NS | 0.155 / 0.272 / 0.361 / **0.262** | **15.27** | 6.2 |
+| PConv (3 tohum) | 0.146 / 0.254 / 0.353 / **0.251 ± 0.011** | 18.16 ± 0.07 | 23.5 |
+| Conv (1 tohum, 32 epoch) | 0.138 / 0.237 / 0.334 / **0.236** | 19.21 | 16.9 |
+
+- **H1 (LPIPS):** PConv her şiddette Telea/NS'den iyi (eşli Wilcoxon, tümü p < 1e-4; düşükte fark küçük, NS–PConv p = 0.04).
+  **MAE'de tersi:** klasikler her şiddette ~2.5 birim daha iyi (p < 1e-10). Ağ dokuyu algısal olarak daha iyi
+  üretiyor, ama ortalama piksel hatası daha yüksek. → `wilcoxon_{gt,pred}.csv`
+- **Kısmi evrişim ablasyonu:** aynı tohumda Conv, LPIPS'te PConv'dan iyi (0.236 vs 0.265), MAE'de kötü (19.2 vs 18.1)
+  ve CPU'da daha hızlı. Tek tohum ve daha kısa eğitim olduğu için kesin üstünlük iddia edilmez. → `pconv_vs_conv.csv`
+- **Maske ablasyonu:** gt → pred kaybı küçük (PConv LPIPS 0.251 → 0.258; segmentasyon Dice 0.994).
+  `pred_dilated` (3 px) bütün yöntemleri belirgin kötüleştiriyor (PConv 0.326): maske zaten isabetli olduğundan
+  genişletme yalnızca bağlam piksellerini siliyor. → `mask_ablation.csv`
+- **Başarısızlık analizi** (`failures.csv`, `report/figures/failures.png`): adaptif sistemin (RF, tohum 0) en kötü 8 örneğinin
+  6'sında hata seçicide: büyük, tek parça lekelerde (alan %20–30) Telea seçilmiş, PConv gerekirdi. Maske hatası
+  yok (Dice ≥ 0.987). Kalan 2 örnekte hasar her yöntem için fazla büyük.
+
 ## Yapılacaklar
 - [ ] `metrics.py` + testler (aynı görüntüde PSNR=∞ ya da tavan değeri, MAE=0; SSIM=1)
 - [ ] `benchmark.py` (kaldığı yerden devam edebilsin, CSV'ye satır satır yazsın)
 - [ ] Val benchmark'ı (GT maske), Cumartesi sabahı → A'ya haber ver
-- [ ] Val + test benchmark'ı (pred, pred_dilated)
-- [ ] `analysis.py`: tablolar + Wilcoxon
-- [ ] `plots.py`: rapor ve sunum şekilleri → `report/figures/`
-- [ ] Başarısızlık analizi ızgarası
+- [x] Val + test benchmark'ı (pred, pred_dilated)
+- [x] `analysis.py`: tablolar + Wilcoxon
+- [x] `plots.py`: rapor ve sunum şekilleri → `report/figures/`
+- [x] Başarısızlık analizi ızgarası
 - [ ] Rapor: Deneysel Sonuçlar bölümü

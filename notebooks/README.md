@@ -37,8 +37,19 @@ Raporda GitHub linki her durumda verilir.
 
 Her bölümün başında, neyin yapıldığını ve neden yapıldığını anlatan bir Markdown hücresi olmalı (kod düzeni ve yorum puanı için).
 
+## Üretim ve doğrulama
+```
+python scripts/build_notebook.py --execute   # notebook'u yazar ve temiz kernel'de baştan sona çalıştırır (~95 s)
+python scripts/make_quick_bundle.py          # quick_bundle.zip: 50 test örneği + tohum-0 checkpoint'leri (~70 MB)
+```
+- Notebook kodu `src/` modüllerinden çağırır; depo dışında açılırsa ilk hücre GitHub'dan klonlar (depo herkese açık).
+- Veri/checkpoint yoksa `QUICK_BUNDLE_URL` (Drive linki) üzerinden `quick_bundle.zip` indirilir.
+  Yalnızca bu paketle (tam veri olmadan) de baştan sona hatasız çalıştığı denendi.
+- QUICK modda canlı doğrulamalar: segmentasyon Dice, özellikler ve benchmark metrikleri kayıtlı sonuçlarla
+  karşılaştırılır (`assert`), seçiciler 3 tohumda yeniden eğitilir.
+
 ## Yapılacaklar
-- [ ] İskelet notebook (başlıklar ve bayraklar), Cuma
-- [ ] Bölümleri doldurma, Cumartesi akşam ve Pazar sabah
+- [x] İskelet notebook (başlıklar ve bayraklar), Cuma
+- [x] Bölümleri doldurma, Cumartesi akşam ve Pazar sabah
 - [ ] Drive linkleri ve otomatik indirme
-- [ ] Temiz bir kernel'de "Restart & Run All" (Pazar 18:00)
+- [x] Temiz bir kernel'de "Restart & Run All" (Pazar 18:00)

@@ -36,3 +36,4 @@ Thumbs.db
 
 # Eğitim kuyruğu konsol çıktıları
 results/logs/*.out.txt
+quick_bundle.zip
