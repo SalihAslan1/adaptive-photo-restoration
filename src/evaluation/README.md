@@ -70,9 +70,9 @@ Benchmark süreleri CPU'da (`scripts/run_all_benchmarks.ps1`, ağlar `--device c
   yok (Dice ≥ 0.987). Kalan 2 örnekte hasar her yöntem için fazla büyük.
 
 ## Yapılacaklar
-- [ ] `metrics.py` + testler (aynı görüntüde PSNR=∞ ya da tavan değeri, MAE=0; SSIM=1)
-- [ ] `benchmark.py` (kaldığı yerden devam edebilsin, CSV'ye satır satır yazsın)
-- [ ] Val benchmark'ı (GT maske), Cumartesi sabahı → A'ya haber ver
+- [x] `metrics.py` + testler (aynı görüntüde PSNR=∞ ya da tavan değeri, MAE=0; SSIM=1)
+- [x] `benchmark.py` (kaldığı yerden devam edebilsin, CSV'ye satır satır yazsın)
+- [x] Val benchmark'ı (GT maske), Cumartesi sabahı → A'ya haber ver
 - [x] Val + test benchmark'ı (pred, pred_dilated)
 - [x] `analysis.py`: tablolar + Wilcoxon
 - [x] `plots.py`: rapor ve sunum şekilleri → `report/figures/`

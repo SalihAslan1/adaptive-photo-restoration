@@ -57,7 +57,7 @@ report/
 
 ## Yapılacaklar
 - [ ] Şablonu indirip `BIL458_Rapor.docx` oluşturma
-- [ ] Akış diyagramı (draw.io) → `figures/pipeline.png`
+- [x] Akış diyagramı → `figures/pipeline.png` (matplotlib)
 - [ ] Her kişi kendi bölümünün taslağı (Cumartesi akşamı)
 - [ ] Tüm tablo ve şekiller numaralı ve metinde atıflı mı?
 - [ ] Sayfa sayısı kontrolü (8–15), PDF'e çevirme

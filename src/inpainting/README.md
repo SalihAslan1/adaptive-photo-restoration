@@ -53,11 +53,11 @@ Karmaşıklık: katman başına $O(HW\,C_{in}C_{out}k^2)$. Maske güncellemesi e
 - Log: `results/logs/{model}_seed{N}.csv` (öğrenme eğrisi)
 
 ## Yapılacaklar
-- [ ] `classical.py`. Not: `inpaintRadius=3`, `cv2.inpaint` BGR ister.
-- [ ] `PartialConv2d` + birim testi: tamamen geçerli maskede normal Conv2d ile aynı sonucu vermeli
-- [ ] `PConvUNet` + `losses.py`
-- [ ] Eğitim script'i + öğrenme eğrisi logu
-- [ ] 3 tohumla PConv eğitimi (Cuma gecesi)
-- [ ] `conv_unet.py` + ablasyon eğitimi (Cumartesi gecesi)
-- [ ] Test: çıktıda maskesiz pikseller girdiyle birebir aynı (birleştirme doğru mu?)
+- [x] `classical.py`. Not: `inpaintRadius=3`, `cv2.inpaint` BGR ister.
+- [x] `PartialConv2d` + birim testi: tamamen geçerli maskede normal Conv2d ile aynı sonucu vermeli
+- [x] `PConvUNet` + `losses.py`
+- [x] Eğitim script'i + öğrenme eğrisi logu
+- [x] 3 tohumla PConv eğitimi (Cuma gecesi)
+- [x] `conv_unet.py` + ablasyon eğitimi (yalnız tohum 0; 20 dk süre bütçesiyle 32/40 epoch)
+- [x] Test: çıktıda maskesiz pikseller girdiyle birebir aynı (birleştirme doğru mu?)
 - [ ] Rapor: Yöntem → Telea, NS, PConv alt bölümleri + Uygulama → hiperparametre tablosu

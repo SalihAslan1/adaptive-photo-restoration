@@ -1,0 +1,18 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Projects\adaptive-photo-restoration
+configfile: pytest.ini
+testpaths: tests
+plugins: anyio-4.16.0, platformdirs-4.14.10
+collected 102 items
+
+tests\test_damage.py .................................................   [ 48%]
+tests\test_features.py ..........                                        [ 57%]
+tests\test_inpainting.py ..............                                  [ 71%]
+tests\test_metrics.py ......                                             [ 77%]
+tests\test_segmentation.py .......                                       [ 84%]
+tests\test_selector.py .....                                             [ 89%]
+tests\test_split.py .....                                                [ 94%]
+tests\test_utils.py ......                                               [100%]
+
+============================ 102 passed in 16.64s =============================
