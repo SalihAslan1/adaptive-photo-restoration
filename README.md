@@ -136,24 +136,24 @@ aynı benchmark `--mask-source pred` ile tekrar koşulur.
 ## 5. Yol haritası (teslim: **13 Aralık 2026 Pazar 22:00**)
 
 ### Cuma 11 Aralık — Kurulum ve veri
-- [ ] **Ortak:** repo, ortam kurulumu, `configs/default.yaml` üzerinde anlaşma
-- [ ] **A:** DIV2K indirme, ayrım, `src/damage` → **~20:00'de push** (B buna bağlı)
-- [ ] **A:** val/test hasarlı kümelerinin sabit tohumla diske üretilmesi
-- [ ] **B:** Telea/NS sarmalayıcıları, metrikler, PConv modeli ve kaybı
-- [ ] **Gece (GPU):** segmentasyon U-Net'i ×3 tohum → PConv U-Net ×3 tohum
+- [x] **Ortak:** repo, ortam kurulumu, `configs/default.yaml` üzerinde anlaşma
+- [x] **A:** DIV2K indirme, ayrım, `src/damage` → **~20:00'de push** (B buna bağlı)
+- [x] **A:** val/test hasarlı kümelerinin sabit tohumla diske üretilmesi
+- [x] **B:** Telea/NS sarmalayıcıları, metrikler, PConv modeli ve kaybı
+- [x] **Gece (GPU):** segmentasyon U-Net'i ×3 tohum → PConv U-Net ×3 tohum
 
 ### Cumartesi 12 Aralık — Deneyler
-- [ ] **A:** segmentasyon değerlendirmesi (Dice/IoU), val/test için tahmin maskeleri
-- [ ] **B:** benchmark: {Telea, NS, PConv} × {val, test} × {gt, pred, pred_dilated} × 3 tohum
-- [ ] **A:** özellikler, kural eşiği araması, RF (GroupKFold), özellik ablasyonu
-- [ ] **A + B:** adaptif sistem vs sabit / rastgele / Oracle karşılaştırması (test)
-- [ ] **B:** şiddete göre tablo + Wilcoxon testi, öğrenme eğrileri
-- [ ] **Gece (GPU):** normal konvolüsyonlu U-Net ablasyonu
+- [x] **A:** segmentasyon değerlendirmesi (Dice/IoU), val/test için tahmin maskeleri
+- [x] **B:** benchmark: {Telea, NS, PConv} × {val, test} × {gt, pred, pred_dilated} × 3 tohum
+- [x] **A:** özellikler, kural eşiği araması, RF (GroupKFold), özellik ablasyonu
+- [x] **A + B:** adaptif sistem vs sabit / rastgele / Oracle karşılaştırması (test)
+- [x] **B:** şiddete göre tablo + Wilcoxon testi, öğrenme eğrileri
+- [x] **Gece (GPU):** normal konvolüsyonlu U-Net ablasyonu
 - [ ] **İkimiz:** raporda kendi Yöntem/Uygulama bölümlerinin taslağı
 
 ### Pazar 13 Aralık — Rapor, sunum, teslim
-- [ ] **B:** son tablo ve şekiller, başarısızlık analizi (en kötü 10 örnek)
-- [ ] **A:** notebook'u birleştirme, `QUICK=True` ile Restart & Run All
+- [x] **B:** son tablo ve şekiller, başarısızlık analizi (en kötü 10 örnek)
+- [x] **A:** notebook'u birleştirme, `QUICK=True` ile Restart & Run All
 - [ ] **İkimiz:** Özet, Tartışma, Sonuç; raporun 8–15 sayfaya sığdırılması
 - [ ] **İkimiz:** slaytlar (≤ 10)
 - [ ] **20:00:** Classroom'a yükleme (rapor PDF + sunum + .ipynb) — 2 saat pay
@@ -206,17 +206,19 @@ pip install -r requirements.txt
 ## 8. Çalıştırma sırası
 
 ```powershell
-python scripts/prepare_data.py          # A — ayrım + val/test hasarlı kümeler
-python scripts/train_segmentation.py --seed 0   # A — (1 ve 2 için de)
-python scripts/train_inpainting.py --model pconv --seed 0   # B — (1 ve 2 için de)
-python scripts/predict_masks.py         # A — val/test tahmin maskeleri
-python scripts/run_benchmark.py --split val  --mask-source pred   # B
-python scripts/train_selectors.py       # A — kural eşikleri + RF
-python scripts/run_benchmark.py --split test --mask-source pred --with-selectors   # B
-python scripts/make_tables.py           # B — results/tables ve results/figures
-python demo/app.py                      # B — Gradio demo
-pytest tests/                           # Ortak
+python scripts/prepare_data.py                    # ayrım + val/test hasarlı kümeler + eğitim önbelleği
+powershell -ExecutionPolicy Bypass -File scripts/run_all_training.ps1 -Steps seg            # U-Net × 3 tohum (~45 dk)
+python scripts/predict_masks.py                   # val/test tahmin maskeleri + segmentasyon tablosu
+powershell -ExecutionPolicy Bypass -File scripts/run_all_training.ps1 -Steps pconv,conv -ConvSeeds 0 -ConvBudgetMin 20   # (~100 dk)
+python scripts/extract_features.py                # results/features_*.csv
+powershell -ExecutionPolicy Bypass -File scripts/run_all_benchmarks.ps1                    # CPU süreleri (~24 dk)
+python scripts/evaluate_selectors.py              # seçiciler: sistem tablosu, ablasyon, şekiller
+python scripts/make_report_tables.py              # yöntem × şiddet, Wilcoxon, ablasyonlar, nitel/başarısızlık şekilleri
+python scripts/build_notebook.py --execute        # teslim notebook'u (Restart & Run All)
+pytest                                            # 102 test
 ```
+Gerçekleşen eğitimler: segmentasyon 3 × 30 epoch; PConv 3 × 40 epoch (son 8 ince ayar); Conv 1 tohum, 20 dk bütçeyle 32 epoch.
+Gradio demosu (`demo/`) teslim sonrasına (sunum) bırakıldı; notebook'un 11. bölümü uçtan uca mini demodur.
 
 ---
 
@@ -233,10 +235,10 @@ pytest tests/                           # Ortak
 - [ ] Rapor şablondaki başlık sırasında ve 8–15 sayfa
 - [ ] Girişte en az 3 bilimsel kaynak, IEEE stilinde
 - [ ] Yöntemde matematiksel ifadeler, akış diyagramı ve Big-O analizi
-- [ ] Notebook "Restart & Run All" ile hatasız çalışıyor, demo gösterilebiliyor
-- [ ] Train/val/test kümeleri kaynak görüntüye göre ayrıldı, veri sızıntısı yok
-- [ ] Tohumlar sabit ve raporda yazılı; sonuçlar ≥ 3 koşunun ortalama ± std'si
-- [ ] Baseline, ablasyon ve başarısızlık analizi var
+- [x] Notebook "Restart & Run All" ile hatasız çalışıyor, demo gösterilebiliyor
+- [x] Train/val/test kümeleri kaynak görüntüye göre ayrıldı, veri sızıntısı yok
+- [x] Tohumlar sabit ve raporda yazılı; sonuçlar ≥ 3 koşunun ortalama ± std'si
+- [x] Baseline, ablasyon ve başarısızlık analizi var
 - [ ] Tüm tablo ve şekiller numaralı ve metinde yorumlanmış
 - [ ] Sunum ≤ 10 slayt, 15 dakikaya sığıyor, görev dağılımını içeriyor
 - [ ] Üç dosya 13 Aralık 22:00'den önce Classroom'a yüklendi

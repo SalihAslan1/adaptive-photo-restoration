@@ -19,4 +19,4 @@ cfg["seeds"]  # [0, 1, 2]
 ## Yapılacaklar
 - [x] `src/utils/config.py` içinde `load_config()` fonksiyonu
 - [x] `debug.yaml`: QUICK modu ve hızlı testler için küçültülmüş ayarlar
-- [ ] Eğitimden sonra epoch sayıları ve LR'ın son değerleriyle güncellenmesi
+- [x] Eğitimden sonra epoch sayıları ve LR'ın son değerleriyle güncellenmesi (config gerçekleşenle aynı; Conv ablasyonu `--time-budget-min 20` ile 32 epoch'ta durdu)

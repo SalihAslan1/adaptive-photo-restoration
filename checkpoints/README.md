@@ -7,11 +7,13 @@
 checkpoints/
 ├── segmentation/seed{0,1,2}/best.pt        # A
 ├── inpainting/pconv/seed{0,1,2}/best.pt    # B
-├── inpainting/conv/seed{0,1,2}/best.pt     # B (ablasyon)
-└── selector/
-    ├── rule_based.json                     # A: seçilen eşikler
-    └── rf_seed{0,1,2}.joblib               # A
+└── inpainting/conv/seed0/best.pt           # B (ablasyon, yalnız tohum 0)
 ```
+Seçiciler kaydedilmez: val CSV'lerinden saniyeler içinde yeniden eğitilir (`scripts/evaluate_selectors.py`,
+notebook §5). Seçilen eşikler ve hiperparametreler `results/tables/selector_params.csv` içinde.
+
+Drive'daki dosyalar: `checkpoints_best.zip` (7 `best.pt`, klasör yapısıyla; proje köküne açılır) ve
+`quick_bundle.zip` (notebook QUICK modu: 50 test örneği + tohum-0 checkpoint'leri, `scripts/make_quick_bundle.py`).
 
 ## Her checkpoint'in içeriği
 ```python
@@ -21,4 +23,4 @@ checkpoints/
 
 ## Yapılacaklar
 - [ ] Drive klasörünü açıp linki buraya ve notebook'a ekleme
-- [ ] Eğitim bitince ağırlıkları Drive'a yükleme (ikimiz de erişebilmeliyiz)
+- [x] Eğitim bitince ağırlıkları zip'leme (`checkpoints_best.zip`, `quick_bundle.zip`); Drive'a yükleme bekliyor

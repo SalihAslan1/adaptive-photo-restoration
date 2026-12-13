@@ -17,5 +17,5 @@ bu testler listelenir.
 | `test_metrics.py` | B | Aynı görüntüde MAE = 0, SSIM = 1; maskeli MAE yalnızca maske içinde hesaplanıyor |
 
 ## Yapılacaklar
-- [ ] Testleri modüllerle birlikte yazma (sona bırakmayın)
-- [ ] Pazar: `pytest` çıktısının ekran görüntüsü → rapor
+- [x] Testleri modüllerle birlikte yazma (sona bırakmayın)
+- [x] Pazar: `pytest` çıktısı → `report/pytest_output.txt` (102 test, rapora alıntı/ekran görüntüsü)
