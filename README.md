@@ -202,6 +202,10 @@ python -m venv .venv
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
 pip install -r requirements.txt
 ```
+**Hazır modeller (eğitimi atlamak için):** [`checkpoints_best.zip`](https://drive.google.com/file/d/1bcuXxr7q48IrLKd3nDvypahCll3RqHKL/view?usp=sharing) dosyasını proje köküne açın
+(3 segmentasyon + 3 PConv + 1 Conv `best.pt`). Notebook, QUICK modu için [`quick_bundle.zip`](https://drive.google.com/file/d/12ag764f03FFoDIDPI4vGUT9pT3Il0pK4/view?usp=sharing) paketini
+(50 test örneği + tohum-0 modelleri) kendisi indirir. Tam veri DIV2K lisansı gereği paylaşılmaz:
+DIV2K indirildikten sonra `python scripts/prepare_data.py` ile aynı tohumlarla birebir yeniden üretilir.
 
 ## 8. Çalıştırma sırası
 
