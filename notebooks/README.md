@@ -51,5 +51,5 @@ python scripts/make_quick_bundle.py          # quick_bundle.zip: 50 test örneğ
 ## Yapılacaklar
 - [x] İskelet notebook (başlıklar ve bayraklar), Cuma
 - [x] Bölümleri doldurma, Cumartesi akşam ve Pazar sabah
-- [ ] Drive linkleri ve otomatik indirme
+- [x] Drive linkleri ve otomatik indirme (`gdown`, temiz klasörde test edildi)
 - [x] Temiz bir kernel'de "Restart & Run All" (Pazar 18:00)

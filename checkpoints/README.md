@@ -1,6 +1,9 @@
 # checkpoints/ — Model ağırlıkları
 
-**Sorumlu:** Ortak · Dosyalar **git'e girmez**. Ortak Drive klasöründe tutulur: _(link buraya)_
+**Sorumlu:** Ortak · Dosyalar **git'e girmez**. Ortak Drive klasöründe tutulur: [Drive klasörü](https://drive.google.com/drive/folders/1VjZoLwymcwKR9dXCDCWeZKaVF5rcW5qA)
+
+- [`checkpoints_best.zip`](https://drive.google.com/file/d/1bcuXxr7q48IrLKd3nDvypahCll3RqHKL/view?usp=sharing) (127 MB): 7 `best.pt`; proje köküne açın, `checkpoints/` yerine oturur.
+- [`quick_bundle.zip`](https://drive.google.com/file/d/12ag764f03FFoDIDPI4vGUT9pT3Il0pK4/view?usp=sharing) (70 MB): notebook QUICK modu (50 test örneği + tohum-0 checkpoint'leri); notebook kendisi indirir.
 
 ## Yapı
 ```
@@ -22,5 +25,5 @@ Drive'daki dosyalar: `checkpoints_best.zip` (7 `best.pt`, klasör yapısıyla; p
 `config` ve `git_commit` saklanırsa hangi ayarla eğitildiği sonradan kanıtlanabilir.
 
 ## Yapılacaklar
-- [ ] Drive klasörünü açıp linki buraya ve notebook'a ekleme
-- [x] Eğitim bitince ağırlıkları zip'leme (`checkpoints_best.zip`, `quick_bundle.zip`); Drive'a yükleme bekliyor
+- [x] Drive klasörünü açıp linki buraya ve notebook'a ekleme
+- [x] Eğitim bitince ağırlıkları zip'leme (`checkpoints_best.zip`, `quick_bundle.zip`); Drive'a yüklendi

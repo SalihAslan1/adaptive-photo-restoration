@@ -52,7 +52,7 @@ TRAIN = False         # True: segmentasyon ve PConv'u sıfırdan eğit (saatler 
 SEEDS = [0, 1, 2]
 N_QUICK = 50          # canlı doğrulamada kullanılan test örneği sayısı
 REPO_URL = "https://github.com/SalihAslan1/adaptive-photo-restoration.git"
-QUICK_BUNDLE_URL = ""  # Drive linki: 50 test örneği + tohum-0 checkpoint'leri (scripts/make_quick_bundle.py)
+QUICK_BUNDLE_URL = "https://drive.google.com/file/d/12ag764f03FFoDIDPI4vGUT9pT3Il0pK4/view?usp=sharing"  # Drive: 50 test örneği + tohum-0 checkpoint'leri (scripts/make_quick_bundle.py)
 
 import os, sys, subprocess, time, warnings
 from pathlib import Path
@@ -85,8 +85,10 @@ if not all(p.exists() for p in need):
     except ImportError:
         subprocess.run([sys.executable, "-m", "pip", "install", "-q", "gdown"], check=True)
         import gdown
-    import zipfile
-    gdown.download(QUICK_BUNDLE_URL, "quick_bundle.zip", quiet=False, fuzzy=True)
+    import re, zipfile
+    file_id = re.search(r"/d/([\w-]+)|id=([\w-]+)", QUICK_BUNDLE_URL)
+    file_id = file_id.group(1) or file_id.group(2)
+    gdown.download(id=file_id, output="quick_bundle.zip", quiet=False)
     zipfile.ZipFile("quick_bundle.zip").extractall(ROOT)
 print("Veri ve checkpoint'ler hazır.")
 ''')

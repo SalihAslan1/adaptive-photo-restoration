@@ -12,3 +12,4 @@ pyyaml
 gradio
 pytest
 jupyter
+gdown
